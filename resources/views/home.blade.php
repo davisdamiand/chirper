@@ -1,23 +1,23 @@
-<!--This raps the content in a layout component, I just fill in the blanks in the template ($...)-->
-<x-layout> 
-    <!--# That's how we can pass the title prop to our layout. -->
-    <x-slot:title> 
+
+<x-layout>
+    <x-slot:title>
         Welcome
     </x-slot:title>
-
-    <!--# THis goes in ($slot)-->
-    <div class="max-w-2xl mx-auto flex flex-col gap-4"> 
-        @foreach($chirps as $chirp)
-            <div class="card bg-base-100 shadow">
+    <div class="max-w-2xl mx-auto">
+        @forelse ($chirps as $chirp)
+            <div class="card bg-base-100 shadow mt-8">
                 <div class="card-body">
                     <div>
-                        <div class="font-semibold">{{ $chirp['author'] }}</div>
-                        <div class="mt-1">{{ $chirp['message'] }}</div>
-                        <div class="text-sm text-gray-500 mt-2">{{ $chirp['time'] }}</div>
+                        <div class="font-semibold"> {{ $chirp->user ? $chirp->user->name : 'Anonymous' }}</div>
+                        <div class="mt-1">{{ $chirp->message }}</div>
+                        <div class="text-sm text-gray-500 mt-2">
+                            {{ $chirp->created_at->diffForHumans() }}
+                        </div>
                     </div>
                 </div>
             </div>
-        @endforeach
+        @empty
+            <p class="text-gray-500">No chirps yet. Be the first to chirp!</p>
+        @endforelse
     </div>
-
 </x-layout>

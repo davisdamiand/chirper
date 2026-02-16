@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Chirp;
 
 class ChirpController extends Controller
 {
     public function index()
     {
         #Static data
-        $chirps = [
+        /*$chirps = [
         [
             'author' => 'Jane Doe',
             'message' => 'Just deployed my first Laravel app! 🚀',
@@ -24,8 +25,12 @@ class ChirpController extends Controller
             'author' => 'Alice Johnson',
             'message' => 'Working on something cool with Chirper...',
             'time' => '3 hours ago'
-        ]
-    ];
+        ]*/
+
+        $chirps = Chirp::with('user')
+            ->latest()
+            ->take(50)
+            ->get();
 
         return view('home', ['chirps' => $chirps]);
     }
